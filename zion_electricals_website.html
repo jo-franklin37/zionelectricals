@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zion Electricals | Precision Power. Seamless Flow.</title>
+  <meta name="description" content="Zion Electricals — Editorial & architectural electrical works, plumbing works, turnkey MEP contracts, and genuine IS-certified product sales." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean Sans), JetBrains Mono (Technical Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Theme Configuration: Strict 6-Colour Autumnal Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blanket: '#F2E0CF',
+            'autumn-fern': '#854628',
+            oak: '#B48954',
+            'khaki-moss': '#7C7458',
+            mushroom: '#D4C7B4',
+            kimber: '#2D2D23',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Architectural & Editorial Styling -->
+  <style>
+    :root {
+      --blanket: #F2E0CF;
+      --autumn-fern: #854628;
+      --oak: #B48954;
+      --khaki-moss: #7C7458;
+      --mushroom: #D4C7B4;
+      --kimber: #2D2D23;
+    }
+
+    body {
+      background-color: var(--blanket);
+      color: var(--kimber);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Editorial Serif Headings */
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Architectural Arch & Organic Quarter-Circle Motifs (inspired by palette card) */
+    .arch-top {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+    }
+    .arch-top-soft {
+      border-top-left-radius: 140px;
+      border-top-right-radius: 140px;
+    }
+    .arch-quarter-tl {
+      border-top-left-radius: 110px;
+    }
+    .arch-quarter-br {
+      border-bottom-right-radius: 110px;
+    }
+    .arch-pill-bottom {
+      border-bottom-left-radius: 90px;
+      border-bottom-right-radius: 90px;
+    }
+
+    /* Subtle Architectural Grids */
+    .grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(180, 137, 84, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(180, 137, 84, 0.07) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .grid-light {
+      background-image:
+        linear-gradient(to right, rgba(45, 45, 35, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 45, 35, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Smooth Page Transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .page-view.active {
+      display: block;
+      animation: pageReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Active Nav Underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--oak);
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: var(--oak);
+    }
+
+    /* Custom Range Slider (Oak & Autumn Fern) */
+    input[type='range'].zion-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(180, 137, 84, 0.28);
+      height: 6px;
+      border-radius: 9999px;
+    }
+    input[type='range'].zion-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #B48954;
+      border: 3px solid #2D2D23;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(180, 137, 84, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type='range'].zion-range::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Slide-out Drawer Transitions */
+    #quote-drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #quote-drawer-backdrop {
+      transition: opacity 0.28s ease;
+    }
+
+    /* Toast Notification */
+    #toast-bar {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Subtle Glow Pulse for ZION Emblem */
+    @keyframes crossGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .emblem-glow {
+      animation: crossGlow 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-autumn-fern selection:text-blanket min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL SVG DEFINITIONS (Reusable Metallic Gradients) ==================== -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="zionGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F2E0CF" />
+        <stop offset="35%" stop-color="#B48954" />
+        <stop offset="70%" stop-color="#D4C7B4" />
+        <stop offset="100%" stop-color="#854628" />
+      </linearGradient>
+      <linearGradient id="zionSilverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F2E0CF" />
+        <stop offset="50%" stop-color="#D4C7B4" />
+        <stop offset="100%" stop-color="#7C7458" />
+      </linearGradient>
+      <radialGradient id="zionCrossGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F2E0CF" stop-opacity="0.95" />
+        <stop offset="45%" stop-color="#B48954" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#2D2D23" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-kimber/95 backdrop-blur-md border-b border-oak/35 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Medallion + Wordmark -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Clean Circular ZION Emblem Medallion (46x46) -->
+          <div class="w-12 h-12 rounded-full bg-kimber border border-oak/75 p-0.5 shadow-md group-hover:border-blanket/80 transition-colors shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Zion Electricals Emblem">
+              <circle cx="60" cy="60" r="56" fill="#2D2D23" stroke="url(#zionGoldGrad)" stroke-width="1.6" />
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#B48954" stroke-width="0.6" stroke-opacity="0.45" />
+              <!-- Ambient glow behind cross -->
+              <circle cx="60" cy="27" r="18" fill="url(#zionCrossGlow)" class="emblem-glow" />
+              <!-- Golden Cross above peak -->
+              <path d="M60 12V38M49 23H71" stroke="#F2E0CF" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M60 14V37M51 23H69" stroke="#B48954" stroke-width="1.2" stroke-linecap="round" />
+              <!-- Dark Mountain Silhouette with Gold Ridge -->
+              <path d="M22 61L44 43L52 49L60 36L71 49L78 44L98 61Z" fill="#1F1F18" stroke="#B48954" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M60 36L56 49L60 56L65 48Z" fill="#B48954" fill-opacity="0.32" />
+              <!-- Horizon Gold Hairline -->
+              <line x1="16" y1="62" x2="104" y2="62" stroke="url(#zionGoldGrad)" stroke-width="1" />
+              <!-- Metallic ZION Wordmark -->
+              <text x="60" y="84" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="27" letter-spacing="3.5" fill="url(#zionSilverGrad)">ZION</text>
+              <!-- Subtle Golden Star Flare inside O -->
+              <path d="M68 72V79M64.5 75.5H71.5" stroke="#F2E0CF" stroke-width="1" stroke-linecap="round" />
+              <!-- Bottom Gold Hairline -->
+              <line x1="30" y1="90" x2="90" y2="90" stroke="#B48954" stroke-width="0.8" stroke-opacity="0.7" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-editorial font-bold text-xl sm:text-2xl tracking-[0.14em] text-blanket leading-none">
+              ZION <span class="text-oak font-semibold">ELECTRICALS</span>
+            </span>
+            <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-khaki-moss mt-1">
+              Electrical • Plumbing • Contracts
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (6 Pages) -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
+          <a href="#home" data-route="home" class="nav-link text-sm font-medium text-blanket/85 hover:text-oak transition-colors">Home</a>
+          <a href="#services" data-route="services" class="nav-link text-sm font-medium text-blanket/85 hover:text-oak transition-colors">Services</a>
+          <a href="#products" data-route="products" class="nav-link text-sm font-medium text-blanket/85 hover:text-oak transition-colors">Products</a>
+          <a href="#contracts" data-route="contracts" class="nav-link text-sm font-medium text-blanket/85 hover:text-oak transition-colors">Contracts</a>
+          <a href="#about" data-route="about" class="nav-link text-sm font-medium text-blanket/85 hover:text-oak transition-colors">About</a>
+          <a href="#contact" data-route="contact" class="nav-link text-sm font-medium text-blanket/85 hover:text-oak transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Quote Cart Counter + Call CTA + Mobile Toggle -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Quote List Drawer Trigger -->
+          <button type="button" id="open-quote-drawer-btn" class="relative inline-flex items-center gap-2 px-3 py-2.5 rounded-lg border border-oak/45 text-blanket hover:border-oak hover:text-oak transition-colors" aria-label="Open Quote List">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="hidden xl:inline text-xs font-medium tracking-wide">Quote List</span>
+            <span id="quote-badge-count" class="min-w-[20px] h-5 px-1.5 rounded-full bg-autumn-fern text-blanket font-mono text-[11px] font-semibold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Direct Call CTA -->
+          <a href="tel:+918903839731" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-autumn-fern hover:bg-oak text-blanket hover:text-kimber font-semibold text-xs tracking-wide transition-all border border-oak/30 shadow-sm">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="font-mono">89038 39731</span>
+          </a>
+
+          <!-- Mobile Drawer Button -->
+          <button type="button" id="mobile-menu-toggle" class="lg:hidden p-2.5 rounded-lg border border-oak/45 text-blanket hover:text-oak hover:border-oak transition-colors" aria-label="Toggle Menu" aria-expanded="false">
+            <svg id="burger-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg id="burger-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden lg:hidden bg-kimber border-t border-oak/25">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#home" data-route="home" class="mobile-route-link block px-4 py-3 rounded-lg text-sm font-medium text-blanket hover:bg-oak/15 hover:text-oak transition-colors">Home</a>
+        <a href="#services" data-route="services" class="mobile-route-link block px-4 py-3 rounded-lg text-sm font-medium text-blanket hover:bg-oak/15 hover:text-oak transition-colors">Services</a>
+        <a href="#products" data-route="products" class="mobile-route-link block px-4 py-3 rounded-lg text-sm font-medium text-blanket hover:bg-oak/15 hover:text-oak transition-colors">Products</a>
+        <a href="#contracts" data-route="contracts" class="mobile-route-link block px-4 py-3 rounded-lg text-sm font-medium text-blanket hover:bg-oak/15 hover:text-oak transition-colors">Contracts</a>
+        <a href="#about" data-route="about" class="mobile-route-link block px-4 py-3 rounded-lg text-sm font-medium text-blanket hover:bg-oak/15 hover:text-oak transition-colors">About</a>
+        <a href="#contact" data-route="contact" class="mobile-route-link block px-4 py-3 rounded-lg text-sm font-medium text-blanket hover:bg-oak/15 hover:text-oak transition-colors">Contact</a>
+        <div class="pt-3 mt-2 border-t border-oak/20 grid grid-cols-2 gap-2.5">
+          <a href="tel:+918903839731" class="text-center py-3 rounded-lg bg-autumn-fern text-blanket font-semibold text-xs">Call 89038 39731</a>
+          <a href="https://wa.me/918903839731?text=Hello%20Zion%20Electricals%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="text-center py-3 rounded-lg border border-oak text-oak font-semibold text-xs">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN MULTIPAGE ROUTER CONTAINER ==================== -->
+  <main class="flex-1">
+
+    <!-- =========================================================================
+         PAGE 1: HOME (#home)
+    ========================================================================= -->
+    <section id="page-home" class="page-view" data-page="home">
+
+      <!-- 1A. Full-Height Editorial Hero (Kimber #2D2D23) -->
+      <div class="relative bg-kimber text-blanket grid-dark overflow-hidden border-b border-oak/30">
+        <!-- Warm Brass & Copper Ambient Glows -->
+        <div class="pointer-events-none absolute -top-24 left-1/4 w-[460px] h-[460px] rounded-full bg-oak/10 blur-[110px]"></div>
+        <div class="pointer-events-none absolute -bottom-28 right-1/4 w-[420px] h-[420px] rounded-full bg-autumn-fern/15 blur-[110px]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+            <!-- Left Editorial Copy -->
+            <div class="lg:col-span-7 space-y-7">
+              <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-khaki-moss/20 border border-oak/45 text-oak text-xs font-mono uppercase tracking-[0.16em]">
+                <span class="w-1.5 h-1.5 rounded-full bg-oak"></span>
+                <span>Electrical • Plumbing • Contracts • Product Sales</span>
+              </div>
+
+              <h1 class="font-editorial font-semibold text-5xl sm:text-6xl lg:text-[4.6rem] leading-[1.03] tracking-tight text-blanket">
+                Precision Power. <br />
+                <span class="italic text-oak font-medium">Seamless Flow.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-blanket/80 leading-relaxed max-w-xl">
+                Zion Electricals delivers architectural-grade electrical engineering, leak-proof plumbing systems, turnkey MEP contracts, and genuine IS-certified supplies—crafted for modern homes and commercial spaces.
+              </p>
+
+              <!-- Dual CTAs -->
+              <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                <a href="#services" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-autumn-fern hover:bg-oak text-blanket hover:text-kimber font-semibold text-sm tracking-wide transition-all shadow-lg border border-oak/35">
+                  <span>Explore Services</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="tel:+918903839731" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl border border-oak/75 text-blanket hover:bg-oak hover:text-kimber font-semibold text-sm tracking-wide transition-all">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span class="font-mono">Call 89038 39731</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Arch-Framed Medallion & Architectural Stat Showcase -->
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+              <div class="relative w-full max-w-md arch-top-soft bg-gradient-to-b from-[#25251D] to-[#1F1F18] border border-oak/50 p-7 sm:p-9 shadow-2xl">
+                <!-- Decorative Inner Arch Hairline -->
+                <div class="pointer-events-none absolute inset-3 arch-top-soft border border-oak/20"></div>
+
+                <!-- Large ZION Circular SVG Medallion -->
+                <div class="relative flex flex-col items-center text-center pt-2">
+                  <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-kimber border border-oak/60 p-1.5 shadow-2xl mb-6">
+                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="ZION Emblem">
+                      <circle cx="100" cy="100" r="95" fill="#23231B" stroke="url(#zionGoldGrad)" stroke-width="2" />
+                      <circle cx="100" cy="100" r="85" fill="none" stroke="#B48954" stroke-width="0.9" stroke-opacity="0.5" />
+                      <!-- Starfield Specks -->
+                      <circle cx="48" cy="52" r="1" fill="#F2E0CF" fill-opacity="0.6" />
+                      <circle cx="152" cy="58" r="1.2" fill="#B48954" fill-opacity="0.7" />
+                      <circle cx="62" cy="154" r="1" fill="#B48954" fill-opacity="0.6" />
+                      <circle cx="142" cy="148" r="1.1" fill="#F2E0CF" fill-opacity="0.55" />
+                      <!-- Radiant Cross Glow -->
+                      <circle cx="100" cy="46" r="30" fill="url(#zionCrossGlow)" class="emblem-glow" />
+                      <!-- Cross -->
+                      <path d="M100 20V66M82 39H118" stroke="#F2E0CF" stroke-width="3.6" stroke-linecap="round" />
+                      <path d="M100 24V64M85 39H115" stroke="#B48954" stroke-width="1.6" stroke-linecap="round" />
+                      <!-- Mountain Peak -->
+                      <path d="M34 103L72 72L86 83L100 60L118 82L131 74L166 103Z" fill="#181812" stroke="#B48954" stroke-width="1.5" stroke-linejoin="round" />
+                      <path d="M100 60L93 84L100 95L109 82Z" fill="#B48954" fill-opacity="0.35" />
+                      <path d="M72 72L66 87L78 96Z" fill="#B48954" fill-opacity="0.2" />
+                      <!-- Gold Horizon Divider -->
+                      <line x1="22" y1="104" x2="178" y2="104" stroke="url(#zionGoldGrad)" stroke-width="1.4" />
+                      <!-- ZION Metallic Wordmark -->
+                      <text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="45" letter-spacing="6" fill="url(#zionSilverGrad)">ZION</text>
+                      <!-- Cross Star Inside O -->
+                      <path d="M113 119V132M106.5 125.5H119.5" stroke="#F2E0CF" stroke-width="1.4" stroke-linecap="round" />
+                      <!-- Lower Accent Rule -->
+                      <line x1="52" y1="150" x2="148" y2="150" stroke="url(#zionGoldGrad)" stroke-width="1.1" />
+                      <text x="100" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3.2" fill="#B48954">ELECTRICALS</text>
+                    </svg>
+                  </div>
+
+                  <!-- Architectural Stat Strip inside Arch -->
+                  <div class="w-full grid grid-cols-3 gap-2 pt-5 border-t border-oak/25 text-center">
+                    <div>
+                      <p class="font-editorial font-bold text-2xl sm:text-3xl text-oak leading-none">4-in-1</p>
+                      <p class="font-mono text-[10px] uppercase tracking-wider text-blanket/65 mt-1.5">MEP + Supply</p>
+                    </div>
+                    <div class="border-x border-oak/20">
+                      <p class="font-editorial font-bold text-2xl sm:text-3xl text-blanket leading-none">100%</p>
+                      <p class="font-mono text-[10px] uppercase tracking-wider text-blanket/65 mt-1.5">ISI Genuine</p>
+                    </div>
+                    <div>
+                      <p class="font-editorial font-bold text-2xl sm:text-3xl text-oak leading-none">24/7</p>
+                      <p class="font-mono text-[10px] uppercase tracking-wider text-blanket/65 mt-1.5">Urgent Call</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. Trust Metrics Bar (Mushroom #D4C7B4) -->
+      <div class="bg-mushroom border-b border-kimber/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-kimber text-oak flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-sm text-kimber">Licensed Execution</p>
+                <p class="text-xs text-khaki-moss">IS-standard safety &amp; earthing</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-kimber text-oak flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-sm text-kimber">Genuine Brand Supply</p>
+                <p class="text-xs text-khaki-moss">Direct retail &amp; bulk stock</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-kimber text-oak flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-sm text-kimber">End-to-End MEP Contracts</p>
+                <p class="text-xs text-khaki-moss">Material + Labour turnkey</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-kimber text-oak flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-sm text-kimber">Rapid Emergency Support</p>
+                <p class="text-xs text-khaki-moss">Fast fault &amp; leak response</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. 4 Core Pillars Bento / Arch Grid -->
+      <div class="py-20 sm:py-24 bg-blanket grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div class="max-w-2xl">
+              <span class="font-mono text-xs uppercase tracking-[0.22em] text-khaki-moss">01 / Core Capabilities</span>
+              <h2 class="font-editorial font-semibold text-4xl sm:text-5xl text-kimber mt-2 leading-tight">
+                Four Pillars of Built-In <span class="italic text-autumn-fern">Reliability</span>
+              </h2>
+            </div>
+            <p class="text-sm sm:text-base text-kimber/75 max-w-md leading-relaxed">
+              Every pillar operates as a dedicated vertical—click any discipline below to explore full specifications, pricing, or contract tools.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <!-- Pillar 1: Electrical Works (Quarter-Circle TL Motif) -->
+            <a href="#services" class="group relative bg-mushroom arch-quarter-tl rounded-2xl border border-kimber/15 hover:border-oak p-8 sm:p-10 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-7">
+                  <span class="font-mono text-xs uppercase tracking-widest text-khaki-moss px-3 py-1 rounded-full bg-blanket border border-oak/30">Pillar 01</span>
+                  <div class="w-12 h-12 rounded-full bg-kimber text-oak flex items-center justify-center group-hover:bg-autumn-fern group-hover:text-blanket transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                </div>
+                <h3 class="font-editorial font-semibold text-3xl text-kimber mb-3">Electrical Works</h3>
+                <p class="text-sm sm:text-base text-kimber/80 leading-relaxed mb-6">
+                  Concealed wiring, DB &amp; MCB/RCCB panel upgrades, architectural &amp; facade lighting, inverter/UPS integration, earthing, and emergency fault diagnostics.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-5 border-t border-kimber/10 text-sm font-semibold text-autumn-fern group-hover:text-kimber transition-colors">
+                <span>View Electrical Services &amp; Rates</span>
+                <span class="font-mono text-base transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </a>
+
+            <!-- Pillar 2: Plumbing Works (Quarter-Circle BR Motif) -->
+            <a href="#services" class="group relative bg-mushroom arch-quarter-br rounded-2xl border border-kimber/15 hover:border-oak p-8 sm:p-10 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-7">
+                  <span class="font-mono text-xs uppercase tracking-widest text-khaki-moss px-3 py-1 rounded-full bg-blanket border border-oak/30">Pillar 02</span>
+                  <div class="w-12 h-12 rounded-full bg-kimber text-oak flex items-center justify-center group-hover:bg-autumn-fern group-hover:text-blanket transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                </div>
+                <h3 class="font-editorial font-semibold text-3xl text-kimber mb-3">Plumbing Works</h3>
+                <p class="text-sm sm:text-base text-kimber/80 leading-relaxed mb-6">
+                  Pressure-tested concealed CPVC/UPVC piping, luxury sanitaryware &amp; diverters, booster pumps, solar/electric geysers, leak detection, and drainage systems.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-5 border-t border-kimber/10 text-sm font-semibold text-autumn-fern group-hover:text-kimber transition-colors">
+                <span>View Plumbing Services &amp; Rates</span>
+                <span class="font-mono text-base transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </a>
+
+            <!-- Pillar 3: Turnkey Contracts (Dark Editorial Card) -->
+            <a href="#contracts" class="group relative bg-kimber text-blanket rounded-2xl border border-oak/45 hover:border-oak p-8 sm:p-10 transition-all duration-300 shadow-lg hover:shadow-2xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-7">
+                  <span class="font-mono text-xs uppercase tracking-widest text-oak px-3 py-1 rounded-full bg-oak/10 border border-oak/40">Pillar 03</span>
+                  <div class="w-12 h-12 rounded-full bg-oak/15 text-oak border border-oak/40 flex items-center justify-center group-hover:bg-oak group-hover:text-kimber transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                  </div>
+                </div>
+                <h3 class="font-editorial font-semibold text-3xl text-blanket mb-3">Turnkey Contracts</h3>
+                <p class="text-sm sm:text-base text-blanket/75 leading-relaxed mb-6">
+                  Single-window residential, villa, apartment, and commercial MEP contracts with transparent BOQ planning, stage-wise milestones, and final load/pressure testing.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-5 border-t border-oak/20 text-sm font-semibold text-oak group-hover:text-blanket transition-colors">
+                <span>Launch Interactive BOQ Estimator</span>
+                <span class="font-mono text-base transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </a>
+
+            <!-- Pillar 4: Product Sales -->
+            <a href="#products" class="group relative bg-mushroom rounded-2xl border border-kimber/15 hover:border-oak p-8 sm:p-10 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-7">
+                  <span class="font-mono text-xs uppercase tracking-widest text-khaki-moss px-3 py-1 rounded-full bg-blanket border border-oak/30">Pillar 04</span>
+                  <div class="w-12 h-12 rounded-full bg-kimber text-oak flex items-center justify-center group-hover:bg-autumn-fern group-hover:text-blanket transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  </div>
+                </div>
+                <h3 class="font-editorial font-semibold text-3xl text-kimber mb-3">Product Sales</h3>
+                <p class="text-sm sm:text-base text-kimber/80 leading-relaxed mb-6">
+                  Direct retail and contractor-grade supply of FR/FRLS wires, modular switchgear, architectural LEDs, CPVC/UPVC pipes, bathware, water pumps, and geysers.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-5 border-t border-kimber/10 text-sm font-semibold text-autumn-fern group-hover:text-kimber transition-colors">
+                <span>Browse Catalogue &amp; Build Quote List</span>
+                <span class="font-mono text-base transition-transform group-hover:translate-x-1">→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D. Craftsmanship Philosophy & Editorial Testimonials -->
+      <div class="py-20 bg-[#EAD6C2] border-y border-kimber/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Philosophy Block -->
+            <div class="lg:col-span-5 space-y-5">
+              <span class="font-mono text-xs uppercase tracking-[0.22em] text-khaki-moss">02 / Craftsmanship</span>
+              <h2 class="font-editorial font-semibold text-4xl sm:text-5xl text-kimber leading-tight">
+                The Finest Work Lives <span class="italic text-autumn-fern">Behind the Walls.</span>
+              </h2>
+              <p class="text-sm sm:text-base text-kimber/80 leading-relaxed">
+                Paint and tiles can be changed in a weekend, but concealed wiring and plumbing define the safety of a building for decades. We treat every DB panel, conduit bend, and pressure joint with architectural discipline.
+              </p>
+              <a href="#about" class="inline-flex items-center gap-2 text-sm font-semibold text-kimber hover:text-autumn-fern border-b border-oak pb-1 transition-colors">
+                <span>Read Our Story &amp; Standards</span>
+                <span class="font-mono">→</span>
+              </a>
+            </div>
+
+            <!-- Editorial Testimonials -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <blockquote class="rounded-2xl bg-blanket border border-oak/40 p-7 shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-1 text-oak mb-4">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  </div>
+                  <p class="font-editorial text-xl text-kimber leading-snug italic">
+                    “Zion Electricals handled both electrical and plumbing for our 3,200 sq.ft. residence. Their DB dressing and concealed diverter alignment were spotless—zero rework during tiling.”
+                  </p>
+                </div>
+                <footer class="mt-6 pt-4 border-t border-kimber/10">
+                  <p class="font-semibold text-sm text-kimber">Prakash &amp; Meena R.</p>
+                  <p class="font-mono text-[11px] text-khaki-moss uppercase tracking-wider">Villa Turnkey Contract</p>
+                </footer>
+              </blockquote>
+
+              <blockquote class="rounded-2xl bg-kimber text-blanket border border-oak/45 p-7 shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-1 text-oak mb-4">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  </div>
+                  <p class="font-editorial text-xl text-blanket leading-snug italic">
+                    “Reliable material sourcing and honest billing. We ordered all Finolex cables, Legrand switches, and Ashirvad pipes through them—delivered right on schedule.”
+                  </p>
+                </div>
+                <footer class="mt-6 pt-4 border-t border-oak/25">
+                  <p class="font-semibold text-sm text-blanket">Ar. Vigneshwaran K.</p>
+                  <p class="font-mono text-[11px] text-oak uppercase tracking-wider">Commercial Studio &amp; Supply</p>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1E. Bottom Site Inspection CTA Banner -->
+      <div class="py-16 sm:py-20 bg-blanket">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-3xl bg-kimber text-blanket border border-oak/45 p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-autumn-fern/20 blur-3xl"></div>
+            <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div class="max-w-2xl">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-oak">Schedule a Site Visit</span>
+                <h2 class="font-editorial font-semibold text-3xl sm:text-5xl text-blanket mt-2">
+                  Planning a New Build, Retrofit, or Urgent Repair?
+                </h2>
+                <p class="text-sm sm:text-base text-blanket/75 mt-3">
+                  Book a transparent site inspection or send your material list directly to our desk for an itemized quotation.
+                </p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-3.5 shrink-0">
+                <a href="#contact" class="px-7 py-4 rounded-xl bg-autumn-fern hover:bg-oak text-blanket hover:text-kimber font-semibold text-sm text-center transition-colors border border-oak/35">
+                  Request Site Inspection
+                </a>
+                <a href="tel:+918903839731" class="px-7 py-4 rounded-xl border border-oak text-oak hover:bg-oak hover:text-kimber font-mono font-semibold text-sm text-center transition-colors">
+                  +91 89038 39731
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 2: SERVICES (#services)
+    ========================================================================= -->
+    <section id="page-services" class="page-view" data-page="services">
+      <!-- Page Banner -->
+      <div class="bg-kimber text-blanket grid-dark border-b border-oak/35 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-oak">Specialized Disciplines</span>
+          <h1 class="font-editorial font-semibold text-4xl sm:text-6xl text-blanket mt-2">
+            Electrical &amp; Plumbing <span class="italic text-oak">Services</span>
+          </h1>
+          <p class="text-sm sm:text-base text-blanket/75 max-w-2xl mt-4 leading-relaxed">
+            Precision execution for residential and commercial spaces. Filter by discipline below and click any service to pre-fill your booking request.
+          </p>
+
+          <!-- Filter Tabs -->
+          <div id="service-filter-tabs" class="mt-8 inline-flex flex-wrap gap-2.5 p-1.5 rounded-xl bg-[#22221A] border border-oak/30">
+            <button type="button" data-service-filter="all" class="service-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-autumn-fern text-blanket transition-all">
+              All Services (12)
+            </button>
+            <button type="button" data-service-filter="electrical" class="service-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-blanket/80 hover:text-oak transition-all">
+              Electrical Works (6)
+            </button>
+            <button type="button" data-service-filter="plumbing" class="service-tab-btn px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-blanket/80 hover:text-oak transition-all">
+              Plumbing Works (6)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services Grid Container -->
+      <div class="py-16 sm:py-20 bg-blanket grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Dynamically rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparent Inspection & Starting Rate Guide (INR) -->
+      <div class="py-16 sm:py-20 bg-mushroom border-t border-kimber/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-khaki-moss">Upfront Clarity</span>
+            <h2 class="font-editorial font-semibold text-3xl sm:text-4xl text-kimber mt-2">
+              Transparent Starting Inspection &amp; Service Guide
+            </h2>
+            <p class="text-sm text-kimber/75 mt-2">
+              Indicative starting labour charges. Exact quotes are always confirmed upfront before work begins.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Electrical Rate Card -->
+            <div class="rounded-2xl bg-blanket border border-oak/45 p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-kimber/15">
+                <h3 class="font-editorial font-semibold text-2xl text-kimber">Electrical Works</h3>
+                <span class="font-mono text-xs text-autumn-fern uppercase tracking-wider">INR (₹)</span>
+              </div>
+              <ul class="space-y-3.5 text-sm">
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Site Inspection &amp; Fault Diagnosis</span>
+                  <span class="font-mono font-semibold text-kimber">₹299+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">MCB / RCCB Replacement or DB Servicing</span>
+                  <span class="font-mono font-semibold text-kimber">₹499+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Ceiling Fan / Architectural Light Fixture Mount</span>
+                  <span class="font-mono font-semibold text-kimber">₹349+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Inverter / UPS Line &amp; Stabilizer Setup</span>
+                  <span class="font-mono font-semibold text-kimber">₹899+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4">
+                  <span class="text-kimber/85">Full House Concealed Wiring (Per Sq. Ft.)</span>
+                  <span class="font-mono font-semibold text-autumn-fern">Custom BOQ</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Plumbing Rate Card -->
+            <div class="rounded-2xl bg-blanket border border-oak/45 p-6 sm:p-8 shadow-sm">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-kimber/15">
+                <h3 class="font-editorial font-semibold text-2xl text-kimber">Plumbing Works</h3>
+                <span class="font-mono text-xs text-autumn-fern uppercase tracking-wider">INR (₹)</span>
+              </div>
+              <ul class="space-y-3.5 text-sm">
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Leakage Inspection &amp; Valve Assessment</span>
+                  <span class="font-mono font-semibold text-kimber">₹299+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Tap, Mixer or Concealed Diverter Fitting</span>
+                  <span class="font-mono font-semibold text-kimber">₹449+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Electric / Solar Geyser Installation</span>
+                  <span class="font-mono font-semibold text-kimber">₹699+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4 border-b border-kimber/10 pb-3">
+                  <span class="text-kimber/85">Pressure Booster Pump &amp; Tank Automation</span>
+                  <span class="font-mono font-semibold text-kimber">₹1,299+</span>
+                </li>
+                <li class="flex items-center justify-between gap-4">
+                  <span class="text-kimber/85">Complete Concealed CPVC/UPVC Piping</span>
+                  <span class="font-mono font-semibold text-autumn-fern">Custom BOQ</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 3: PRODUCTS (#products)
+    ========================================================================= -->
+    <section id="page-products" class="page-view" data-page="products">
+      <!-- Page Banner -->
+      <div class="bg-kimber text-blanket grid-dark border-b border-oak/35 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-[0.22em] text-oak">Retail &amp; Bulk Supply</span>
+              <h1 class="font-editorial font-semibold text-4xl sm:text-6xl text-blanket mt-2">
+                Product Sales <span class="italic text-oak">Catalogue</span>
+              </h1>
+              <p class="text-sm sm:text-base text-blanket/75 max-w-2xl mt-3">
+                Genuine, warranty-backed electrical and plumbing products. Add items to your Quote List and send the complete list straight to our WhatsApp desk for retail or bulk contractor pricing.
+              </p>
+            </div>
+            <button type="button" id="products-page-open-cart" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-oak hover:bg-blanket text-kimber font-semibold text-sm transition-colors shrink-0">
+              <span>View Quote List</span>
+              <span id="products-cart-inline-count" class="px-2 py-0.5 rounded-full bg-kimber text-oak font-mono text-xs">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authorised / Stocked Brands Strip -->
+      <div class="bg-mushroom border-b border-kimber/15 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-khaki-moss text-center mb-4">
+            Genuine Stocked &amp; Authorised Brands
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-kimber/85 font-editorial font-semibold text-xl sm:text-2xl tracking-wide">
+            <span>Finolex</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Havells</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Legrand</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Schneider Electric</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Ashirvad</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Astral</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Jaquar</span>
+            <span class="text-oak/60 text-sm">•</span>
+            <span>Crompton</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Filter Bar & Product Grid -->
+      <div class="py-14 sm:py-20 bg-blanket grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Controls Row -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
+            <!-- Real-time Search -->
+            <div class="relative w-full lg:w-80">
+              <svg class="w-4 h-4 text-khaki-moss absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="product-search-input" placeholder="Search wires, MCB, CPVC, pumps..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-mushroom/70 border border-kimber/20 text-sm text-kimber placeholder-khaki-moss focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30" />
+            </div>
+
+            <!-- Category Pills -->
+            <div id="product-category-pills" class="flex flex-wrap gap-2">
+              <button type="button" data-cat="all" class="prod-pill active px-4 py-2 rounded-full text-xs font-semibold bg-kimber text-blanket border border-oak">All</button>
+              <button type="button" data-cat="wires" class="prod-pill px-4 py-2 rounded-full text-xs font-semibold bg-mushroom text-kimber border border-kimber/15 hover:border-oak">Wires &amp; Cables</button>
+              <button type="button" data-cat="switchgear" class="prod-pill px-4 py-2 rounded-full text-xs font-semibold bg-mushroom text-kimber border border-kimber/15 hover:border-oak">Switchgear</button>
+              <button type="button" data-cat="lighting" class="prod-pill px-4 py-2 rounded-full text-xs font-semibold bg-mushroom text-kimber border border-kimber/15 hover:border-oak">Lighting &amp; Fans</button>
+              <button type="button" data-cat="pipes" class="prod-pill px-4 py-2 rounded-full text-xs font-semibold bg-mushroom text-kimber border border-kimber/15 hover:border-oak">Pipes &amp; Sanitary</button>
+              <button type="button" data-cat="pumps" class="prod-pill px-4 py-2 rounded-full text-xs font-semibold bg-mushroom text-kimber border border-kimber/15 hover:border-oak">Pumps &amp; Heaters</button>
+            </div>
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="catalogue-empty" class="hidden text-center py-16 rounded-2xl bg-mushroom/60 border border-kimber/15">
+            <p class="font-editorial text-2xl text-kimber">No matching products found.</p>
+            <p class="text-sm text-khaki-moss mt-1">Try another search term or send your custom item list directly on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 4: CONTRACTS (#contracts)
+    ========================================================================= -->
+    <section id="page-contracts" class="page-view" data-page="contracts">
+      <!-- Page Banner -->
+      <div class="bg-kimber text-blanket grid-dark border-b border-oak/35 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-oak">Turnkey MEP Execution</span>
+          <h1 class="font-editorial font-semibold text-4xl sm:text-6xl text-blanket mt-2">
+            Residential, Commercial &amp; <span class="italic text-oak">Renovation Contracts</span>
+          </h1>
+          <p class="text-sm sm:text-base text-blanket/75 max-w-2xl mt-4 leading-relaxed">
+            Seamless coordination between slab electrical conduits, concealed plumbing, panel engineering, and fixture commissioning—backed by clear Bill of Quantities (BOQ) milestones.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Contract Scope & BOQ Estimator -->
+      <div class="py-16 sm:py-20 bg-blanket grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- Left: Interactive Controls -->
+            <div class="lg:col-span-7 rounded-2xl bg-mushroom border border-kimber/15 p-7 sm:p-9 shadow-sm space-y-7">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-[0.18em] text-khaki-moss">Interactive Tool</span>
+                <h2 class="font-editorial font-semibold text-3xl text-kimber mt-1">Contract Scope &amp; BOQ Estimator</h2>
+                <p class="text-sm text-kimber/75 mt-1">Configure your project parameters to preview timeline &amp; recommended workflow phases.</p>
+              </div>
+
+              <!-- 1. Property Type -->
+              <div>
+                <label class="block font-mono text-xs uppercase tracking-wider text-kimber mb-3">1. Select Property Type</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="boq-property-types">
+                  <button type="button" data-prop="Villa / Independent Home" class="boq-prop-btn active text-left px-4 py-3.5 rounded-xl bg-kimber text-blanket border border-oak font-medium text-sm transition-all">
+                    Villa / Independent Home
+                  </button>
+                  <button type="button" data-prop="Apartment Block" class="boq-prop-btn text-left px-4 py-3.5 rounded-xl bg-blanket text-kimber border border-kimber/15 hover:border-oak font-medium text-sm transition-all">
+                    Apartment Block
+                  </button>
+                  <button type="button" data-prop="Commercial / Showroom" class="boq-prop-btn text-left px-4 py-3.5 rounded-xl bg-blanket text-kimber border border-kimber/15 hover:border-oak font-medium text-sm transition-all">
+                    Commercial / Showroom
+                  </button>
+                  <button type="button" data-prop="Renovation / Rewiring" class="boq-prop-btn text-left px-4 py-3.5 rounded-xl bg-blanket text-kimber border border-kimber/15 hover:border-oak font-medium text-sm transition-all">
+                    Renovation / Rewiring
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Built-Up Area Slider -->
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <label for="boq-area-slider" class="font-mono text-xs uppercase tracking-wider text-kimber">2. Built-up Area</label>
+                  <span id="boq-area-display" class="font-mono font-semibold text-base text-autumn-fern bg-blanket px-3 py-1 rounded-lg border border-oak/40">2,500 sq. ft.</span>
+                </div>
+                <input type="range" id="boq-area-slider" min="500" max="15000" step="250" value="2500" class="w-full zion-range" />
+                <div class="flex justify-between font-mono text-[11px] text-khaki-moss mt-2">
+                  <span>500 sq. ft.</span>
+                  <span>7,500 sq. ft.</span>
+                  <span>15,000 sq. ft.</span>
+                </div>
+              </div>
+
+              <!-- 3. Scope Checkboxes -->
+              <div>
+                <label class="block font-mono text-xs uppercase tracking-wider text-kimber mb-3">3. Included Contract Scope</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-blanket border border-kimber/15 cursor-pointer hover:border-oak transition-colors">
+                    <input type="checkbox" id="scope-electrical" checked class="w-4 h-4 accent-autumn-fern" />
+                    <span class="text-sm font-medium text-kimber">Electrical</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-blanket border border-kimber/15 cursor-pointer hover:border-oak transition-colors">
+                    <input type="checkbox" id="scope-plumbing" checked class="w-4 h-4 accent-autumn-fern" />
+                    <span class="text-sm font-medium text-kimber">Plumbing</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-blanket border border-kimber/15 cursor-pointer hover:border-oak transition-colors">
+                    <input type="checkbox" id="scope-material" checked class="w-4 h-4 accent-autumn-fern" />
+                    <span class="text-sm font-medium text-kimber">Material Supply</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Output Summary Card (Kimber #2D2D23) -->
+            <div class="lg:col-span-5 rounded-2xl bg-kimber text-blanket border border-oak/50 p-7 sm:p-9 shadow-xl flex flex-col justify-between">
+              <div class="space-y-6">
+                <div class="pb-5 border-b border-oak/25">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-oak">Live Contract Preview</span>
+                  <h3 id="boq-summary-title" class="font-editorial font-semibold text-3xl text-blanket mt-1">Villa / Independent Home</h3>
+                  <p id="boq-summary-sub" class="font-mono text-xs text-blanket/70 mt-1">2,500 sq. ft. • Turnkey Material + Labour</p>
+                </div>
+
+                <!-- Estimated Execution Timeline -->
+                <div class="rounded-xl bg-[#24241C] border border-oak/30 p-5">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-oak">Estimated Execution Timeline</p>
+                  <p id="boq-timeline-value" class="font-editorial font-bold text-4xl text-blanket mt-1">5 – 7 Weeks</p>
+                  <p class="text-xs text-blanket/65 mt-1">Phased alongside civil, plastering &amp; finishing milestones.</p>
+                </div>
+
+                <!-- Recommended Workflow Phases -->
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-oak mb-3">Recommended Workflow Phases</p>
+                  <ul id="boq-phases-list" class="space-y-2.5 text-sm text-blanket/85">
+                    <!-- Populated dynamically -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- One-click WhatsApp Formal BOQ CTA -->
+              <div class="pt-7 mt-7 border-t border-oak/25">
+                <a id="boq-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-xl bg-autumn-fern hover:bg-oak text-blanket hover:text-kimber font-semibold text-sm tracking-wide transition-colors border border-oak/35">
+                  <span>Request Formal BOQ on WhatsApp</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Project Showcase (Arch-Framed Visual Cards) -->
+      <div class="py-16 sm:py-20 bg-[#EAD6C2] border-y border-kimber/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-12">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-khaki-moss">Selected Scope Profiles</span>
+            <h2 class="font-editorial font-semibold text-3xl sm:text-5xl text-kimber mt-2">Featured Project Showcases</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- Project 1 -->
+            <div class="arch-top-soft bg-kimber text-blanket border border-oak/45 p-7 pt-14 shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="w-14 h-14 mx-auto rounded-full bg-oak/15 border border-oak/50 text-oak flex items-center justify-center mb-6">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-oak text-center">Residential Villa • 4,200 Sq. Ft.</p>
+                <h3 class="font-editorial font-semibold text-2xl text-blanket text-center mt-2 mb-3">Courtyard Duplex Residence</h3>
+                <p class="text-sm text-blanket/75 text-center leading-relaxed">
+                  Full concealed FRLS wiring, 3-phase split DB panels, warm architectural cove lighting, concealed CPVC hot/cold loops, and automated terrace booster system.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-oak/20 text-center font-mono text-[11px] text-oak">
+                Material + Labour Turnkey
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="arch-top-soft bg-mushroom text-kimber border border-kimber/20 p-7 pt-14 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="w-14 h-14 mx-auto rounded-full bg-kimber text-oak flex items-center justify-center mb-6">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                </div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-autumn-fern text-center">Commercial • 6,800 Sq. Ft.</p>
+                <h3 class="font-editorial font-semibold text-2xl text-kimber text-center mt-2 mb-3">Boutique Showroom &amp; Office</h3>
+                <p class="text-sm text-kimber/80 text-center leading-relaxed">
+                  Three-phase load balancing, sub-main metering panels, track &amp; magnetic profile lighting, dedicated UPS circuits, and commercial restroom plumbing.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-kimber/15 text-center font-mono text-[11px] text-khaki-moss">
+                Commercial MEP Execution
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="arch-top-soft bg-kimber text-blanket border border-oak/45 p-7 pt-14 shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="w-14 h-14 mx-auto rounded-full bg-oak/15 border border-oak/50 text-oak flex items-center justify-center mb-6">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-oak text-center">Heritage Retrofit • 2,400 Sq. Ft.</p>
+                <h3 class="font-editorial font-semibold text-2xl text-blanket text-center mt-2 mb-3">Complete Rewiring &amp; Repiping</h3>
+                <p class="text-sm text-blanket/75 text-center leading-relaxed">
+                  Replaced 25-year-old wiring and corroded GI pipes with modern RCCB-protected circuits, modular switchgear, and leak-free CPVC manifolds.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-oak/20 text-center font-mono text-[11px] text-oak">
+                Renovation Modernization
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Execution Process -->
+      <div class="py-16 sm:py-20 bg-kimber text-blanket grid-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-12">
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-oak">Disciplined Delivery</span>
+            <h2 class="font-editorial font-semibold text-3xl sm:text-5xl text-blanket mt-2">Our 4-Step Execution Process</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="rounded-2xl bg-[#24241C] border border-oak/35 p-6">
+              <span class="font-mono text-2xl font-semibold text-oak">01</span>
+              <h3 class="font-editorial font-semibold text-2xl text-blanket mt-3 mb-2">Site Audit &amp; Load Calc</h3>
+              <p class="text-sm text-blanket/70 leading-relaxed">Detailed review of architectural plans, kW load distribution, earthing points, and plumbing pressure zones.</p>
+            </div>
+            <div class="rounded-2xl bg-[#24241C] border border-oak/35 p-6">
+              <span class="font-mono text-2xl font-semibold text-oak">02</span>
+              <h3 class="font-editorial font-semibold text-2xl text-blanket mt-3 mb-2">BOQ &amp; Sourcing</h3>
+              <p class="text-sm text-blanket/70 leading-relaxed">Itemized Bill of Quantities with brand specifications and direct genuine material delivery to your site.</p>
+            </div>
+            <div class="rounded-2xl bg-[#24241C] border border-oak/35 p-6">
+              <span class="font-mono text-2xl font-semibold text-oak">03</span>
+              <h3 class="font-editorial font-semibold text-2xl text-blanket mt-3 mb-2">Concealed Execution &amp; Testing</h3>
+              <p class="text-sm text-blanket/70 leading-relaxed">Clean slab conduits, laser-leveled switch boxes, neat DB dressing, and hydrostatic pressure testing of every pipe.</p>
+            </div>
+            <div class="rounded-2xl bg-[#24241C] border border-oak/35 p-6">
+              <span class="font-mono text-2xl font-semibold text-oak">04</span>
+              <h3 class="font-editorial font-semibold text-2xl text-blanket mt-3 mb-2">Handover &amp; Support</h3>
+              <p class="text-sm text-blanket/70 leading-relaxed">Circuit labeling, safety verification, final fixture commissioning, and responsive post-handover maintenance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 5: ABOUT (#about)
+    ========================================================================= -->
+    <section id="page-about" class="page-view" data-page="about">
+      <!-- Editorial Story Header -->
+      <div class="bg-kimber text-blanket grid-dark border-b border-oak/35 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+              <span class="font-mono text-xs uppercase tracking-[0.22em] text-oak">Our Story</span>
+              <h1 class="font-editorial font-semibold text-4xl sm:text-6xl text-blanket leading-tight">
+                Built on Integrity, <span class="italic text-oak">Engineered for Permanence.</span>
+              </h1>
+              <p class="text-base text-blanket/80 leading-relaxed">
+                <strong>Zion Electricals</strong> was founded with a straightforward conviction: homeowners, architects, and builders shouldn’t have to juggle unreliable material dealers, separate electricians, and uncoordinated plumbers.
+              </p>
+              <p class="text-base text-blanket/75 leading-relaxed">
+                By uniting genuine IS-certified product supply with skilled electrical and plumbing contract execution under one accountable roof, we deliver infrastructure that is safe, neat, and built to outlast trends.
+              </p>
+            </div>
+
+            <!-- Prominent ZION Circular Medallion Frame -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-full bg-[#21211A] border border-oak/60 p-3 shadow-2xl flex items-center justify-center">
+                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Zion Electricals Official Emblem">
+                  <circle cx="100" cy="100" r="95" fill="#23231B" stroke="url(#zionGoldGrad)" stroke-width="2" />
+                  <circle cx="100" cy="100" r="85" fill="none" stroke="#B48954" stroke-width="0.9" stroke-opacity="0.5" />
+                  <circle cx="100" cy="46" r="30" fill="url(#zionCrossGlow)" class="emblem-glow" />
+                  <path d="M100 20V66M82 39H118" stroke="#F2E0CF" stroke-width="3.6" stroke-linecap="round" />
+                  <path d="M100 24V64M85 39H115" stroke="#B48954" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M34 103L72 72L86 83L100 60L118 82L131 74L166 103Z" fill="#181812" stroke="#B48954" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M100 60L93 84L100 95L109 82Z" fill="#B48954" fill-opacity="0.35" />
+                  <line x1="22" y1="104" x2="178" y2="104" stroke="url(#zionGoldGrad)" stroke-width="1.4" />
+                  <text x="100" y="140" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="45" letter-spacing="6" fill="url(#zionSilverGrad)">ZION</text>
+                  <path d="M113 119V132M106.5 125.5H119.5" stroke="#F2E0CF" stroke-width="1.4" stroke-linecap="round" />
+                  <line x1="52" y1="150" x2="148" y2="150" stroke="url(#zionGoldGrad)" stroke-width="1.1" />
+                  <text x="100" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="3.2" fill="#B48954">ELECTRICALS</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Principles Grid -->
+      <div class="py-16 sm:py-20 bg-blanket grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-12">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-khaki-moss">How We Work</span>
+            <h2 class="font-editorial font-semibold text-3xl sm:text-5xl text-kimber mt-2">Our Four Non-Negotiable Principles</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="rounded-2xl bg-mushroom border border-kimber/15 p-8">
+              <span class="font-mono text-xs text-autumn-fern uppercase tracking-widest">Principle 01</span>
+              <h3 class="font-editorial font-semibold text-2xl sm:text-3xl text-kimber mt-2 mb-3">Safety Without Shortcuts</h3>
+              <p class="text-sm sm:text-base text-kimber/80 leading-relaxed">Proper conductor sizing, dedicated copper earthing, RCCB/ELCB life-safety protection, and strict separation between power and water lines on every job.</p>
+            </div>
+            <div class="rounded-2xl bg-mushroom border border-kimber/15 p-8">
+              <span class="font-mono text-xs text-autumn-fern uppercase tracking-widest">Principle 02</span>
+              <h3 class="font-editorial font-semibold text-2xl sm:text-3xl text-kimber mt-2 mb-3">Neat Concealed Craftsmanship</h3>
+              <p class="text-sm sm:text-base text-kimber/80 leading-relaxed">Straight wall chases, level switch boxes, clearly labeled distribution boards, and clean solvent-welded joints that make future servicing effortless.</p>
+            </div>
+            <div class="rounded-2xl bg-mushroom border border-kimber/15 p-8">
+              <span class="font-mono text-xs text-autumn-fern uppercase tracking-widest">Principle 03</span>
+              <h3 class="font-editorial font-semibold text-2xl sm:text-3xl text-kimber mt-2 mb-3">Genuine IS-Certified Materials</h3>
+              <p class="text-sm sm:text-base text-kimber/80 leading-relaxed">We never compromise with counterfeit cables or thin-wall pipes. Every coil, breaker, and valve is sourced from trusted, warranty-backed manufacturers.</p>
+            </div>
+            <div class="rounded-2xl bg-mushroom border border-kimber/15 p-8">
+              <span class="font-mono text-xs text-autumn-fern uppercase tracking-widest">Principle 04</span>
+              <h3 class="font-editorial font-semibold text-2xl sm:text-3xl text-kimber mt-2 mb-3">Transparent Billing</h3>
+              <p class="text-sm sm:text-base text-kimber/80 leading-relaxed">Clear itemized quotations, honest measurement sheets, and zero surprise add-ons—whether it’s a ₹299 inspection or a full commercial contract.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Homeowners, Architects & Builders Choose Us -->
+      <div class="py-16 sm:py-20 bg-[#EAD6C2] border-t border-kimber/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="font-editorial font-semibold text-3xl sm:text-4xl text-kimber mb-10 text-center">
+            Trusted Across Every Stakeholder
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-blanket border border-oak/45 p-7">
+              <p class="font-mono text-xs uppercase tracking-widest text-autumn-fern mb-2">For Homeowners</p>
+              <h3 class="font-editorial font-semibold text-2xl text-kimber mb-3">Peace of Mind &amp; Rapid Support</h3>
+              <p class="text-sm text-kimber/80 leading-relaxed">One trusted phone number (+91 89038 39731) for everyday repairs, geyser &amp; inverter installs, or full home rewiring with respectful, tidy technicians.</p>
+            </div>
+            <div class="rounded-2xl bg-blanket border border-oak/45 p-7">
+              <p class="font-mono text-xs uppercase tracking-widest text-autumn-fern mb-2">For Architects &amp; Designers</p>
+              <h3 class="font-editorial font-semibold text-2xl text-kimber mb-3">Faithful Lighting &amp; Bath Execution</h3>
+              <p class="text-sm text-kimber/80 leading-relaxed">Accurate execution of recessed profiles, warm cove lighting, concealed wall-hung cisterns, and minimalist diverter placements matching your drawings.</p>
+            </div>
+            <div class="rounded-2xl bg-blanket border border-oak/45 p-7">
+              <p class="font-mono text-xs uppercase tracking-widest text-autumn-fern mb-2">For Builders &amp; Contractors</p>
+              <h3 class="font-editorial font-semibold text-2xl text-kimber mb-3">On-Schedule Supply &amp; Manpower</h3>
+              <p class="text-sm text-kimber/80 leading-relaxed">Consistent bulk material availability, disciplined slab-to-handover scheduling, and reliable teams that keep your civil milestones moving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 6: CONTACT (#contact)
+    ========================================================================= -->
+    <section id="page-contact" class="page-view" data-page="contact">
+      <!-- Page Banner -->
+      <div class="bg-kimber text-blanket grid-dark border-b border-oak/35 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-oak">Direct Dispatch &amp; Inquiries</span>
+          <h1 class="font-editorial font-semibold text-4xl sm:text-6xl text-blanket mt-2">
+            Contact <span class="italic text-oak">Zion Electricals</span>
+          </h1>
+          <p class="text-sm sm:text-base text-blanket/75 max-w-2xl mt-3">
+            Reach us directly by phone or WhatsApp for immediate assistance, or submit the detailed request form below for a callback or formal quotation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Split Contact Layout -->
+      <div class="py-16 sm:py-20 bg-blanket grid-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- Left Panel (Kimber #2D2D23): Direct Call, WhatsApp, Hours & Intentional Blank Email -->
+            <div class="lg:col-span-5 rounded-2xl bg-kimber text-blanket border border-oak/45 p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+              <div class="space-y-8">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-[0.2em] text-oak">Connect Directly</span>
+                  <h2 class="font-editorial font-semibold text-3xl text-blanket mt-1.5">Zion Electricals Desk</h2>
+                  <p class="text-sm text-blanket/70 mt-2">Electrical Works • Plumbing Works • Turnkey Contracts • Product Sales</p>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-autumn-fern text-blanket flex items-center justify-center shrink-0 border border-oak/35">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-widest text-oak">Direct Call / Emergency</p>
+                    <a href="tel:+918903839731" class="font-mono font-semibold text-xl text-blanket hover:text-oak transition-colors block mt-1">
+                      +91 89038 39731
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Email (INTENTIONALLY BLANK DASHED PLACEHOLDER SLOT) -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-oak/15 text-oak flex items-center justify-center shrink-0 border border-oak/35">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <div class="w-full max-w-xs">
+                    <p class="font-mono text-[11px] uppercase tracking-widest text-oak">Email</p>
+                    <!-- Clean blank dashed slot for owner to fill in later -->
+                    <div class="mt-2.5 h-8 w-full rounded-md border border-dashed border-oak/60 bg-[#24241C]/60" aria-label="Email address space intentionally left blank"></div>
+                  </div>
+                </div>
+
+                <!-- Operating Hours -->
+                <div class="flex items-start gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-oak/15 text-oak flex items-center justify-center shrink-0 border border-oak/35">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div>
+                    <p class="font-mono text-[11px] uppercase tracking-widest text-oak">Operating Hours</p>
+                    <p class="text-sm font-medium text-blanket mt-1">Mon – Sat: 8:30 AM – 8:30 PM</p>
+                    <p class="text-xs text-oak mt-1 font-medium">24/7 Emergency Electrical &amp; Plumbing Support</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- WhatsApp Chat Button -->
+              <div class="pt-8 mt-8 border-t border-oak/25">
+                <a href="https://wa.me/918903839731?text=Hello%20Zion%20Electricals%2C%20I%20would%20like%20to%20book%20a%20service%20or%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-xl bg-oak hover:bg-blanket text-kimber font-semibold text-sm tracking-wide transition-colors">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>Chat on WhatsApp (+91 89038 39731)</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Panel (Mushroom #D4C7B4): Full Interactive Service & Quote Form -->
+            <div class="lg:col-span-7 rounded-2xl bg-mushroom border border-kimber/15 p-8 sm:p-10 shadow-sm">
+              <h2 class="font-editorial font-semibold text-3xl text-kimber">Service &amp; Quote Request Form</h2>
+              <p class="text-sm text-kimber/75 mt-1 mb-7">Share your project or repair details and receive a prompt callback or forward directly to WhatsApp.</p>
+
+              <!-- Inline Validation Error -->
+              <div id="contact-form-error" class="hidden mb-5 p-3.5 rounded-xl bg-autumn-fern/15 border border-autumn-fern text-autumn-fern text-sm font-medium">
+                Please enter your name and a valid phone number so our team can reach you.
+              </div>
+
+              <!-- Instant Visual Confirmation Card -->
+              <div id="contact-form-success" class="hidden rounded-2xl bg-kimber text-blanket border border-oak p-7 space-y-5">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-oak text-kimber flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-editorial font-semibold text-2xl text-blanket">Request Prepared Successfully</h3>
+                    <p id="contact-success-text" class="text-sm text-blanket/80 mt-1 leading-relaxed"></p>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                  <a id="contact-wa-forward" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-autumn-fern hover:bg-oak text-blanket hover:text-kimber font-semibold text-sm transition-colors">
+                    <span>Forward Inquiry on WhatsApp</span>
+                    <span>→</span>
+                  </a>
+                  <button type="button" id="contact-new-btn" class="py-3.5 px-5 rounded-xl border border-oak/50 text-blanket hover:border-oak hover:text-oak font-semibold text-sm transition-colors">
+                    Submit Another
+                  </button>
+                </div>
+              </div>
+
+              <!-- 6-Field Form -->
+              <form id="contact-quote-form" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="c-name" class="block font-mono text-xs uppercase tracking-wider text-kimber mb-2">Full Name <span class="text-autumn-fern">*</span></label>
+                    <input type="text" id="c-name" required placeholder="e.g., Arjun Kumar" class="w-full px-4 py-3 rounded-xl bg-blanket border border-kimber/20 text-sm text-kimber placeholder-khaki-moss/70 focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30" />
+                  </div>
+                  <div>
+                    <label for="c-phone" class="block font-mono text-xs uppercase tracking-wider text-kimber mb-2">Phone Number <span class="text-autumn-fern">*</span></label>
+                    <input type="tel" id="c-phone" required placeholder="e.g., 98765 43210" class="w-full px-4 py-3 rounded-xl bg-blanket border border-kimber/20 text-sm text-kimber placeholder-khaki-moss/70 focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="c-service" class="block font-mono text-xs uppercase tracking-wider text-kimber mb-2">Service Category</label>
+                    <select id="c-service" class="w-full px-4 py-3 rounded-xl bg-blanket border border-kimber/20 text-sm text-kimber font-medium focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30">
+                      <option value="Electrical Works">Electrical Works</option>
+                      <option value="Plumbing Works">Plumbing Works</option>
+                      <option value="Turnkey Contract">Turnkey Contract</option>
+                      <option value="Product Sales / Bulk Order">Product Sales / Bulk Order</option>
+                      <option value="Emergency Repair">Emergency Repair</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="c-property" class="block font-mono text-xs uppercase tracking-wider text-kimber mb-2">Property Type</label>
+                    <select id="c-property" class="w-full px-4 py-3 rounded-xl bg-blanket border border-kimber/20 text-sm text-kimber font-medium focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30">
+                      <option value="Independent House / Villa">Independent House / Villa</option>
+                      <option value="Apartment / Flat">Apartment / Flat</option>
+                      <option value="Commercial / Office / Showroom">Commercial / Office / Showroom</option>
+                      <option value="New Construction Site">New Construction Site</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="c-locality" class="block font-mono text-xs uppercase tracking-wider text-kimber mb-2">Area / Locality</label>
+                  <input type="text" id="c-locality" placeholder="e.g., RS Puram, Saravanampatti, Peelamedu..." class="w-full px-4 py-3 rounded-xl bg-blanket border border-kimber/20 text-sm text-kimber placeholder-khaki-moss/70 focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30" />
+                </div>
+
+                <div>
+                  <label for="c-message" class="block font-mono text-xs uppercase tracking-wider text-kimber mb-2">Project / Issue Details</label>
+                  <textarea id="c-message" rows="4" placeholder="Describe the service needed, specific issue, or products you are looking for..." class="w-full px-4 py-3 rounded-xl bg-blanket border border-kimber/20 text-sm text-kimber placeholder-khaki-moss/70 focus:outline-none focus:border-oak focus:ring-2 focus:ring-oak/30 resize-y"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 px-6 rounded-xl bg-autumn-fern hover:bg-kimber text-blanket font-semibold text-sm tracking-wide transition-colors shadow-md flex items-center justify-center gap-2">
+                  <span>Submit Request &amp; Get Callback</span>
+                  <span class="font-mono">→</span>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RICH GLOBAL FOOTER (Kimber #2D2D23) ==================== -->
+  <footer class="bg-kimber text-blanket border-t border-oak/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+        <!-- Brand & Emblem -->
+        <div class="space-y-4">
+          <a href="#home" class="inline-flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-kimber border border-oak/75 p-0.5 shrink-0">
+              <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="56" fill="#2D2D23" stroke="url(#zionGoldGrad)" stroke-width="1.6" />
+                <path d="M60 14V38M50 24H70" stroke="#F2E0CF" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M24 61L45 43L60 36L76 46L96 61Z" fill="#1F1F18" stroke="#B48954" stroke-width="1.2" />
+                <line x1="18" y1="62" x2="102" y2="62" stroke="#B48954" stroke-width="1" />
+                <text x="60" y="84" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="26" letter-spacing="3" fill="url(#zionSilverGrad)">ZION</text>
+              </svg>
+            </div>
+            <span class="font-editorial font-bold text-xl tracking-[0.12em] text-blanket">
+              ZION <span class="text-oak">ELECTRICALS</span>
+            </span>
+          </a>
+          <p class="text-sm text-blanket/70 leading-relaxed">
+            Precision electrical works, leak-proof plumbing systems, turnkey MEP contracts, and genuine IS-certified product sales.
+          </p>
+        </div>
+
+        <!-- Pages Navigation -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-[0.2em] text-oak mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-blanket/75">
+            <li><a href="#home" class="hover:text-oak transition-colors">Home</a></li>
+            <li><a href="#services" class="hover:text-oak transition-colors">Services</a></li>
+            <li><a href="#products" class="hover:text-oak transition-colors">Product Catalogue</a></li>
+            <li><a href="#contracts" class="hover:text-oak transition-colors">Turnkey Contracts</a></li>
+            <li><a href="#about" class="hover:text-oak transition-colors">About Us</a></li>
+            <li><a href="#contact" class="hover:text-oak transition-colors">Contact &amp; Quote</a></li>
+          </ul>
+        </div>
+
+        <!-- Core Services -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-[0.2em] text-oak mb-4">Disciplines</h4>
+          <ul class="space-y-2.5 text-sm text-blanket/75">
+            <li><a href="#services" class="hover:text-oak transition-colors">Electrical Works</a></li>
+            <li><a href="#services" class="hover:text-oak transition-colors">Plumbing Works</a></li>
+            <li><a href="#contracts" class="hover:text-oak transition-colors">Residential &amp; Commercial Contracts</a></li>
+            <li><a href="#products" class="hover:text-oak transition-colors">Retail &amp; Bulk Product Sales</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details (With Clean Blank Email Space) -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-[0.2em] text-oak mb-4">Direct Contact</h4>
+          <ul class="space-y-4 text-sm text-blanket/80">
+            <li>
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-khaki-moss">Phone / WhatsApp</span>
+              <a href="tel:+918903839731" class="font-mono font-semibold text-base text-blanket hover:text-oak transition-colors">
+                +91 89038 39731
+              </a>
+            </li>
+            <li>
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-khaki-moss">Email</span>
+              <!-- Intentional blank dashed space for owner to populate later -->
+              <div class="mt-2 h-6 w-48 rounded border border-dashed border-oak/55 bg-[#24241C]/50" aria-label="Email address space intentionally left blank"></div>
+            </li>
+            <li class="text-xs text-blanket/65">
+              Mon – Sat: 8:30 AM – 8:30 PM<br />24/7 Emergency Support
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-oak/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blanket/55">
+        <p>&copy; <span id="footer-year"></span> Zion Electricals. All rights reserved.</p>
+        <p class="font-mono text-[11px]">Precision Power • Seamless Flow</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT QUOTE CART / INQUIRY DRAWER ==================== -->
+  <div id="quote-drawer-root" class="fixed inset-0 z-50 pointer-events-none hidden" aria-hidden="true">
+    <!-- Backdrop -->
+    <div id="quote-drawer-backdrop" class="absolute inset-0 bg-kimber/70 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Drawer Panel -->
+    <aside id="quote-drawer-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-blanket text-kimber shadow-2xl border-l border-oak/50 translate-x-full flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 bg-kimber text-blanket border-b border-oak/35 flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-oak">Product Inquiry</span>
+          <h3 class="font-editorial font-semibold text-2xl text-blanket">Your Quote List</h3>
+        </div>
+        <button type="button" id="close-quote-drawer-btn" class="p-2 rounded-lg border border-oak/40 text-blanket hover:text-oak hover:border-oak transition-colors" aria-label="Close Quote Drawer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Items List -->
+      <div id="quote-drawer-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 bg-mushroom border-t border-kimber/15 space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-khaki-moss">
+          <span>Total Selected Items</span>
+          <span id="drawer-total-qty" class="font-semibold text-kimber">0</span>
+        </div>
+        <a id="drawer-whatsapp-send" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-xl bg-autumn-fern hover:bg-kimber text-blanket font-semibold text-sm transition-colors">
+          <span>Send List on WhatsApp</span>
+          <span>→</span>
+        </a>
+        <button type="button" id="drawer-clear-btn" class="w-full py-2.5 text-xs font-mono uppercase tracking-wider text-khaki-moss hover:text-autumn-fern transition-colors">
+          Clear Quote List
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== FLOATING QUICK-ACTION BUTTONS (CALL & WHATSAPP) ==================== -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-2.5">
+    <a href="https://wa.me/918903839731?text=Hello%20Zion%20Electricals%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Zion Electricals" class="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 rounded-xl bg-kimber text-blanket border border-oak hover:bg-oak hover:text-kimber shadow-xl transition-all">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span class="hidden sm:inline font-mono text-xs font-semibold uppercase tracking-wider">WhatsApp</span>
+    </a>
+    <a href="tel:+918903839731" aria-label="Call Zion Electricals" class="flex items-center gap-2 p-3.5 sm:px-4 sm:py-3 rounded-xl bg-autumn-fern text-blanket border border-oak/50 hover:bg-oak hover:text-kimber shadow-xl transition-all">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="hidden sm:inline font-mono text-xs font-semibold uppercase tracking-wider">Call Now</span>
+    </a>
+  </div>
+
+  <!-- ==================== SUBTLE TOAST NOTIFICATION ==================== -->
+  <div id="toast-bar" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 z-50 pointer-events-none px-5 py-3 rounded-xl bg-kimber text-blanket border border-oak shadow-2xl flex items-center gap-3 text-sm">
+    <span class="w-2 h-2 rounded-full bg-oak"></span>
+    <span id="toast-message">Added to Quote List</span>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC (ROUTER, CATALOGUE, CART, BOQ, CONTACT) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const WA_NUMBER = '918903839731';
+      const VALID_ROUTES = ['home', 'services', 'products', 'contracts', 'about', 'contact'];
+
+      /* -------------------------------------------------------------------
+       * 1. DYNAMIC FOOTER YEAR
+       * ----------------------------------------------------------------- */
+      const footerYear = document.getElementById('footer-year');
+      if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+      /* -------------------------------------------------------------------
+       * 2. TOAST HELPER (No alert() anywhere)
+       * ----------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const bar = document.getElementById('toast-bar');
+        const txt = document.getElementById('toast-message');
+        if (!bar || !txt) return;
+        txt.textContent = msg;
+        bar.classList.remove('translate-y-20', 'opacity-0');
+        bar.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          bar.classList.add('translate-y-20', 'opacity-0');
+          bar.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. CLIENT-SIDE HASH ROUTER (6 PAGES)
+       * ----------------------------------------------------------------- */
+      function getRouteFromHash() {
+        const raw = (window.location.hash || '#home').replace('#', '').toLowerCase().trim();
+        return VALID_ROUTES.includes(raw) ? raw : 'home';
+      }
+
+      function navigateToRoute(route) {
+        const target = VALID_ROUTES.includes(route) ? route : 'home';
+
+        // Toggle active page view
+        document.querySelectorAll('.page-view').forEach((sec) => {
+          sec.classList.toggle('active', sec.getAttribute('data-page') === target);
+        });
+
+        // Update Desktop & Mobile active link indicators
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-route') === target);
+        });
+        document.querySelectorAll('.mobile-route-link').forEach((link) => {
+          const isAct = link.getAttribute('data-route') === target;
+          link.classList.toggle('text-oak', isAct);
+          link.classList.toggle('bg-oak/10', isAct);
+        });
+
+        // Close mobile drawer if open
+        closeMobileDrawer();
+
+        // Smooth scroll to top on page change
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      window.addEventListener('hashchange', () => navigateToRoute(getRouteFromHash()));
+
+      /* -------------------------------------------------------------------
+       * 4. MOBILE NAVIGATION DRAWER
+       * ----------------------------------------------------------------- */
+      const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const burgerOpen = document.getElementById('burger-open');
+      const burgerClose = document.getElementById('burger-close');
+
+      function closeMobileDrawer() {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.add('hidden');
+        burgerOpen.classList.remove('hidden');
+        burgerClose.classList.add('hidden');
+        if (mobileToggleBtn) mobileToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobileToggleBtn) {
+        mobileToggleBtn.addEventListener('click', () => {
+          const isHidden = mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', !isHidden);
+          burgerOpen.classList.toggle('hidden', isHidden);
+          burgerClose.classList.toggle('hidden', !isHidden);
+          mobileToggleBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. SERVICES PAGE DATA, FILTERING & PRE-FILL NAVIGATION
+       * ----------------------------------------------------------------- */
+      const servicesData = [
+        // Electrical Works (6)
+        {
+          type: 'electrical',
+          code: 'EL-01',
+          title: 'Complete House & Commercial Wiring',
+          turnaround: 'Project-based',
+          scope: ['Concealed FRLS conduit & circuit pulling', 'Balanced phase distribution & point layouts', 'Modular switchboard & socket commissioning'],
+        },
+        {
+          type: 'electrical',
+          code: 'EL-02',
+          title: 'DB & MCB / RCCB Panel Upgrades',
+          turnaround: 'Same Day',
+          scope: ['Old fuse box to modern DB conversion', 'Shock-proof RCCB & surge arrester setup', 'Neat ferrule-dressed busbar labeling'],
+        },
+        {
+          type: 'electrical',
+          code: 'EL-03',
+          title: 'Architectural & Facade Lighting',
+          turnaround: '1 – 2 Days',
+          scope: ['Recessed LED profiles, coves & track lights', 'Warm exterior facade & landscape illumination', 'Smart dimming & scene controller setup'],
+        },
+        {
+          type: 'electrical',
+          code: 'EL-04',
+          title: 'Inverter / UPS & Stabilizer Integration',
+          turnaround: 'Same Day',
+          scope: ['Dedicated backup circuit separation', 'Mainline stabilizer & changeover switches', 'Heavy-duty AC & kitchen appliance power points'],
+        },
+        {
+          type: 'electrical',
+          code: 'EL-05',
+          title: 'Earthing & Surge Protection',
+          turnaround: '1 Day',
+          scope: ['Chemical / copper plate earthing pits', 'Voltage surge protection devices (SPD)', 'Earth resistance & continuity testing'],
+        },
+        {
+          type: 'electrical',
+          code: 'EL-06',
+          title: 'Fault Diagnostics & Emergency Repairs',
+          turnaround: 'Rapid Response',
+          scope: ['Frequent MCB/RCCB tripping diagnosis', 'Short-circuit & burnt switchboard repair', 'Phase failure & voltage drop rectification'],
+        },
+        // Plumbing Works (6)
+        {
+          type: 'plumbing',
+          code: 'PL-01',
+          title: 'Concealed CPVC / UPVC Piping',
+          turnaround: 'Project-based',
+          scope: ['Hot & cold concealed bathroom/kitchen loops', 'Hydrostatic pressure testing before tiling', 'Overhead tank riser & distribution manifolds'],
+        },
+        {
+          type: 'plumbing',
+          code: 'PL-02',
+          title: 'Luxury Sanitaryware & Bath Fittings',
+          turnaround: '1 – 2 Days',
+          scope: ['Concealed diverters, rain showers & mixers', 'Wall-hung WC cisterns & vanity basins', 'Precision leveling & silicone sealing'],
+        },
+        {
+          type: 'plumbing',
+          code: 'PL-03',
+          title: 'Pressure Booster Pumps & Tank Automation',
+          turnaround: 'Same Day',
+          scope: ['Automatic pressure booster pump setups', 'Water level controller & dry-run protection', 'Monoblock & submersible pump servicing'],
+        },
+        {
+          type: 'plumbing',
+          code: 'PL-04',
+          title: 'Solar & Electric Geyser Installations',
+          turnaround: 'Same Day',
+          scope: ['Storage & instant geyser mounting', 'Solar water heater hot-line plumbing', 'Pressure relief valve & safe electrical point'],
+        },
+        {
+          type: 'plumbing',
+          code: 'PL-05',
+          title: 'Leak Detection & Pipeline Retrofits',
+          turnaround: 'Same Day',
+          scope: ['Concealed wall seepage & joint repair', 'Old GI pipe conversion to CPVC/UPVC', 'Gate valve, ball valve & NRV replacements'],
+        },
+        {
+          type: 'plumbing',
+          code: 'PL-06',
+          title: 'Drainage & Sump Systems',
+          turnaround: '1 – 3 Days',
+          scope: ['SWR soil, waste & rainwater pipe stacks', 'Inspection chambers & grease trap routing', 'Underground sump piping & foot valves'],
+        },
+      ];
+
+      window.requestSpecificService = function (serviceType, serviceTitle) {
+        const catSelect = document.getElementById('c-service');
+        const msgBox = document.getElementById('c-message');
+        if (catSelect) {
+          catSelect.value = serviceType === 'electrical' ? 'Electrical Works' : 'Plumbing Works';
+        }
+        if (msgBox) {
+          msgBox.value = `Interested in: ${serviceTitle}. Please share availability and estimate.`;
+        }
+        window.location.hash = '#contact';
+      };
+
+      function renderServices(filter = 'all') {
+        const grid = document.getElementById('services-grid');
+        if (!grid) return;
+
+        const list = filter === 'all' ? servicesData : servicesData.filter((s) => s.type === filter);
+
+        grid.innerHTML = list
+          .map((s) => {
+            const isElec = s.type === 'electrical';
+            const badgeText = isElec ? 'Electrical Works' : 'Plumbing Works';
+            return `
+              <article class="rounded-2xl bg-mushroom border border-kimber/15 hover:border-oak p-6 sm:p-7 flex flex-col justify-between transition-all shadow-sm hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-blanket text-khaki-moss border border-oak/35">${badgeText}</span>
+                    <span class="font-mono text-xs text-autumn-fern font-semibold">${s.code}</span>
+                  </div>
+                  <h3 class="font-editorial font-semibold text-2xl text-kimber leading-snug mb-3">${s.title}</h3>
+                  <ul class="space-y-2 mb-6 text-sm text-kimber/85">
+                    ${s.scope
+                      .map(
+                        (pt) => `
+                        <li class="flex items-start gap-2.5">
+                          <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-autumn-fern shrink-0"></span>
+                          <span>${pt}</span>
+                        </li>
+                      `
+                      )
+                      .join('')}
+                  </ul>
+                </div>
+                <div class="pt-4 border-t border-kimber/10 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block font-mono text-[10px] uppercase tracking-wider text-khaki-moss">Turnaround</span>
+                    <span class="text-xs font-semibold text-kimber">${s.turnaround}</span>
+                  </div>
+                  <button type="button" onclick="requestSpecificService('${s.type}', '${s.title.replace(/'/g, "\\'")}')" class="px-4 py-2.5 rounded-lg bg-kimber hover:bg-autumn-fern text-blanket text-xs font-semibold tracking-wide transition-colors">
+                    Request Service →
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('.service-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.service-tab-btn').forEach((b) => {
+            b.classList.remove('bg-autumn-fern', 'text-blanket');
+            b.classList.add('text-blanket/80');
+          });
+          btn.classList.add('bg-autumn-fern', 'text-blanket');
+          btn.classList.remove('text-blanket/80');
+          renderServices(btn.getAttribute('data-service-filter'));
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. PRODUCTS CATALOGUE & SLIDE-OUT QUOTE CART DRAWER
+       * ----------------------------------------------------------------- */
+      const catalogueData = [
+        { id: 'p1', cat: 'wires', brand: 'Finolex', name: 'FlameGuard FR-LSH House Wires', spec: '1.0 / 1.5 / 2.5 / 4.0 sq.mm • 90m Coils • ISI Marked' },
+        { id: 'p2', cat: 'wires', brand: 'Havells', name: 'Lifeline Plus S3 FRLS Cables', spec: 'Heat-resistant 99.97% pure electrolytic copper' },
+        { id: 'p3', cat: 'switchgear', brand: 'Legrand', name: 'Myrius / Mylinc Modular Switches', spec: 'Matte & metallic architectural plates, 6A–25A sockets' },
+        { id: 'p4', cat: 'switchgear', brand: 'Schneider Electric', name: 'Easy9 MCB, RCCB & TPN DB Boxes', spec: 'SP/DP/FP Breakers, 30mA RCCB & IP43 Enclosures' },
+        { id: 'p5', cat: 'lighting', brand: 'Havells', name: 'Architectural COB & Recessed LED Panels', spec: '3000K Warm / 4000K Natural • Glare-free optics' },
+        { id: 'p6', cat: 'lighting', brand: 'Crompton', name: 'Energion BLDC Ceiling & Exhaust Fans', spec: '28W–35W energy saving • Remote & high air delivery' },
+        { id: 'p7', cat: 'pipes', brand: 'Ashirvad', name: 'FlowGuard Plus CPVC Hot & Cold Pipes', spec: 'SDR 11 / SDR 13.5 • Lead-free & high-temp rated' },
+        { id: 'p8', cat: 'pipes', brand: 'Astral', name: 'Aquarius UPVC & Drainmaster SWR Pipes', spec: 'Pressure plumbing & silent drainage stacks + fittings' },
+        { id: 'p9', cat: 'pipes', brand: 'Jaquar', name: 'Concealed Diverters & Luxury Bathware', spec: 'Single-lever mixers, overhead showers & brass valves' },
+        { id: 'p10', cat: 'pumps', brand: 'Crompton', name: 'Mini Crest Self-Priming & Pressure Pumps', spec: '0.5HP – 1.5HP • Thermal overload protection' },
+        { id: 'p11', cat: 'pumps', brand: 'Havells', name: 'Monza / Instanio Storage & Instant Geysers', spec: '10L / 15L / 25L • 5-Star BEE • Feroglas tank' },
+        { id: 'p12', cat: 'switchgear', brand: 'Legrand', name: 'Surge Protection & Smart Home Modules', spec: 'Type-2 SPD, Wi-Fi touch switches & voltage monitors' },
+      ];
+
+      let activeProductCat = 'all';
+      let quoteCart = []; // [{ id, name, brand, qty }]
+
+      function renderCatalogue() {
+        const grid = document.getElementById('catalogue-grid');
+        const empty = document.getElementById('catalogue-empty');
+        const searchVal = (document.getElementById('product-search-input')?.value || '').toLowerCase().trim();
+        if (!grid) return;
+
+        const filtered = catalogueData.filter((item) => {
+          const matchesCat = activeProductCat === 'all' || item.cat === activeProductCat;
+          const matchesQuery =
+            !searchVal ||
+            item.name.toLowerCase().includes(searchVal) ||
+            item.brand.toLowerCase().includes(searchVal) ||
+            item.spec.toLowerCase().includes(searchVal);
+          return matchesCat && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered
+          .map((item) => {
+            const inCart = quoteCart.find((c) => c.id === item.id);
+            const btnLabel = inCart ? `Added (${inCart.qty}) • Add More` : '+ Add to Quote List';
+            const btnStyle = inCart
+              ? 'bg-autumn-fern text-blanket hover:bg-kimber'
+              : 'bg-kimber text-blanket hover:bg-autumn-fern';
+
+            return `
+              <div class="rounded-2xl bg-mushroom border border-kimber/15 hover:border-oak p-6 flex flex-col justify-between transition-all shadow-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-blanket text-autumn-fern border border-oak/40 font-semibold">${item.brand}</span>
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-khaki-moss">Retail / Bulk</span>
+                  </div>
+                  <h3 class="font-editorial font-semibold text-2xl text-kimber leading-snug mb-2">${item.name}</h3>
+                  <p class="text-xs sm:text-sm text-kimber/75 leading-relaxed mb-6">${item.spec}</p>
+                </div>
+                <button type="button" onclick="addToQuoteCart('${item.id}')" class="w-full py-3 px-4 rounded-xl ${btnStyle} text-xs font-semibold tracking-wide transition-colors">
+                  ${btnLabel}
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      window.addToQuoteCart = function (productId) {
+        const product = catalogueData.find((p) => p.id === productId);
+        if (!product) return;
+        const existing = quoteCart.find((c) => c.id === productId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          quoteCart.push({ id: product.id, name: product.name, brand: product.brand, qty: 1 });
+        }
+        updateQuoteCartUI();
+        renderCatalogue();
+        showToast(`Added "${product.name}" to Quote List`);
+      };
+
+      window.adjustCartQty = function (productId, delta) {
+        const idx = quoteCart.findIndex((c) => c.id === productId);
+        if (idx === -1) return;
+        quoteCart[idx].qty += delta;
+        if (quoteCart[idx].qty <= 0) {
+          quoteCart.splice(idx, 1);
+        }
+        updateQuoteCartUI();
+        renderCatalogue();
+      };
+
+      window.removeCartItem = function (productId) {
+        quoteCart = quoteCart.filter((c) => c.id !== productId);
+        updateQuoteCartUI();
+        renderCatalogue();
+      };
+
+      function updateQuoteCartUI() {
+        const totalQty = quoteCart.reduce((sum, item) => sum + item.qty, 0);
+        const navBadge = document.getElementById('quote-badge-count');
+        const inlineBadge = document.getElementById('products-cart-inline-count');
+        const drawerTotal = document.getElementById('drawer-total-qty');
+        const itemsContainer = document.getElementById('quote-drawer-items');
+        const waBtn = document.getElementById('drawer-whatsapp-send');
+
+        if (navBadge) navBadge.textContent = totalQty;
+        if (inlineBadge) inlineBadge.textContent = totalQty;
+        if (drawerTotal) drawerTotal.textContent = totalQty;
+
+        if (!itemsContainer) return;
+
+        if (quoteCart.length === 0) {
+          itemsContainer.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div class="w-14 h-14 rounded-full bg-mushroom border border-oak/40 text-khaki-moss flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+              </div>
+              <p class="font-editorial text-2xl text-kimber">Your Quote List is Empty</p>
+              <p class="text-xs text-khaki-moss mt-1.5 max-w-xs">Browse the Products page and add electrical or plumbing items to request instant WhatsApp pricing.</p>
+            </div>
+          `;
+          if (waBtn) {
+            waBtn.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello Zion Electricals, I would like to inquire about product pricing.')}`);
+          }
+          return;
+        }
+
+        itemsContainer.innerHTML = quoteCart
+          .map(
+            (item) => `
+            <div class="rounded-xl bg-mushroom border border-kimber/15 p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-autumn-fern font-semibold">${item.brand}</span>
+                <p class="font-semibold text-sm text-kimber truncate">${item.name}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="adjustCartQty('${item.id}', -1)" class="w-7 h-7 rounded-md bg-blanket border border-kimber/20 text-kimber font-mono text-sm hover:border-oak">-</button>
+                <span class="font-mono text-xs font-semibold w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="adjustCartQty('${item.id}', 1)" class="w-7 h-7 rounded-md bg-blanket border border-kimber/20 text-kimber font-mono text-sm hover:border-oak">+</button>
+                <button type="button" onclick="removeCartItem('${item.id}')" class="ml-1 text-khaki-moss hover:text-autumn-fern p-1" aria-label="Remove item">✕</button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        // Build pre-filled WhatsApp message
+        const lines = [
+          'Hello Zion Electricals, please share retail/bulk pricing for the following Quote List:',
+          '',
+          ...quoteCart.map((item, i) => `${i + 1}. ${item.brand} — ${item.name} (Qty: ${item.qty})`),
+        ];
+        if (waBtn) {
+          waBtn.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`);
+        }
+      }
+
+      // Quote Drawer Open / Close
+      const drawerRoot = document.getElementById('quote-drawer-root');
+      const drawerBackdrop = document.getElementById('quote-drawer-backdrop');
+      const drawerPanel = document.getElementById('quote-drawer-panel');
+
+      function openQuoteDrawer() {
+        if (!drawerRoot) return;
+        drawerRoot.classList.remove('hidden', 'pointer-events-none');
+        requestAnimationFrame(() => {
+          drawerBackdrop.classList.remove('opacity-0');
+          drawerPanel.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeQuoteDrawer() {
+        if (!drawerRoot) return;
+        drawerBackdrop.classList.add('opacity-0');
+        drawerPanel.classList.add('translate-x-full');
+        setTimeout(() => {
+          drawerRoot.classList.add('hidden', 'pointer-events-none');
+        }, 300);
+      }
+
+      document.getElementById('open-quote-drawer-btn')?.addEventListener('click', openQuoteDrawer);
+      document.getElementById('products-page-open-cart')?.addEventListener('click', openQuoteDrawer);
+      document.getElementById('close-quote-drawer-btn')?.addEventListener('click', closeQuoteDrawer);
+      drawerBackdrop?.addEventListener('click', closeQuoteDrawer);
+      document.getElementById('drawer-clear-btn')?.addEventListener('click', () => {
+        quoteCart = [];
+        updateQuoteCartUI();
+        renderCatalogue();
+        showToast('Quote List cleared');
+      });
+
+      // Product Search & Category Pills
+      document.getElementById('product-search-input')?.addEventListener('input', renderCatalogue);
+      document.querySelectorAll('.prod-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeProductCat = pill.getAttribute('data-cat');
+          document.querySelectorAll('.prod-pill').forEach((p) => {
+            p.classList.remove('bg-kimber', 'text-blanket', 'border-oak');
+            p.classList.add('bg-mushroom', 'text-kimber', 'border-kimber/15');
+          });
+          pill.classList.remove('bg-mushroom', 'text-kimber', 'border-kimber/15');
+          pill.classList.add('bg-kimber', 'text-blanket', 'border-oak');
+          renderCatalogue();
+        });
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. CONTRACTS PAGE: INTERACTIVE BOQ ESTIMATOR
+       * ----------------------------------------------------------------- */
+      let selectedPropType = 'Villa / Independent Home';
+      const areaSlider = document.getElementById('boq-area-slider');
+      const scopeElec = document.getElementById('scope-electrical');
+      const scopePlumb = document.getElementById('scope-plumbing');
+      const scopeMat = document.getElementById('scope-material');
+
+      function updateBOQEstimator() {
+        const area = parseInt(areaSlider?.value || '2500', 10);
+        const hasElec = scopeElec?.checked ?? true;
+        const hasPlumb = scopePlumb?.checked ?? true;
+        const hasMat = scopeMat?.checked ?? true;
+
+        // Format Area Display
+        const areaDisp = document.getElementById('boq-area-display');
+        if (areaDisp) areaDisp.textContent = `${area.toLocaleString('en-IN')} sq. ft.`;
+
+        // Calculate Estimated Weeks
+        let baseWeeks = Math.max(2, Math.round(area / 650));
+        if (selectedPropType === 'Commercial / Showroom') baseWeeks = Math.round(baseWeeks * 1.15);
+        if (selectedPropType === 'Apartment Block') baseWeeks = Math.round(baseWeeks * 1.25);
+        if (hasElec && hasPlumb) baseWeeks += 1;
+        const maxWeeks = baseWeeks + Math.max(2, Math.round(baseWeeks * 0.3));
+
+        // Scope Label
+        const scopes = [];
+        if (hasElec) scopes.push('Electrical');
+        if (hasPlumb) scopes.push('Plumbing');
+        const modeLabel = hasMat ? 'Turnkey Material + Labour' : 'Labour-Only Contract';
+        const scopeSummary = scopes.length ? `${scopes.join(' + ')} • ${modeLabel}` : `Consultation • ${modeLabel}`;
+
+        // Update Summary Elements
+        document.getElementById('boq-summary-title').textContent = selectedPropType;
+        document.getElementById('boq-summary-sub').textContent = `${area.toLocaleString('en-IN')} sq. ft. • ${scopeSummary}`;
+        document.getElementById('boq-timeline-value').textContent = `${baseWeeks} – ${maxWeeks} Weeks`;
+
+        // Dynamic Recommended Phases
+        const phases = [
+          '01. Site Load Calculation & Drawing Sign-Off',
+          hasMat ? '02. Genuine Brand BOQ Sourcing & Staged Delivery' : '02. Material Spec Verification & Site Prep',
+          hasElec && hasPlumb
+            ? '03. Coordinated Slab Conduits, Wall Chasing & Concealed Piping'
+            : hasElec
+            ? '03. Slab Conduits, FRLS Wiring & DB Panel Dressing'
+            : '03. Concealed CPVC/UPVC Piping & Hydrostatic Testing',
+          '04. Fixture Mounting, Safety Testing & Clean Handover',
+        ];
+
+        const phasesList = document.getElementById('boq-phases-list');
+        if (phasesList) {
+          phasesList.innerHTML = phases
+            .map(
+              (ph) => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-oak shrink-0"></span>
+                <span>${ph}</span>
+              </li>
+            `
+            )
+            .join('');
+        }
+
+        // Update WhatsApp Formal BOQ Link
+        const waMsg = [
+          'Hello Zion Electricals, I would like to request a formal BOQ estimate:',
+          `Property Type: ${selectedPropType}`,
+          `Built-up Area: ${area.toLocaleString('en-IN')} sq. ft.`,
+          `Scope: ${scopeSummary}`,
+          `Estimated Timeline: ${baseWeeks} – ${maxWeeks} Weeks`,
+        ].join('\n');
+
+        const waBtn = document.getElementById('boq-whatsapp-btn');
+        if (waBtn) {
+          waBtn.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`);
+        }
+      }
+
+      document.querySelectorAll('.boq-prop-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPropType = btn.getAttribute('data-prop');
+          document.querySelectorAll('.boq-prop-btn').forEach((b) => {
+            b.classList.remove('bg-kimber', 'text-blanket', 'border-oak');
+            b.classList.add('bg-blanket', 'text-kimber', 'border-kimber/15');
+          });
+          btn.classList.remove('bg-blanket', 'text-kimber', 'border-kimber/15');
+          btn.classList.add('bg-kimber', 'text-blanket', 'border-oak');
+          updateBOQEstimator();
+        });
+      });
+
+      areaSlider?.addEventListener('input', updateBOQEstimator);
+      scopeElec?.addEventListener('change', updateBOQEstimator);
+      scopePlumb?.addEventListener('change', updateBOQEstimator);
+      scopeMat?.addEventListener('change', updateBOQEstimator);
+
+      /* -------------------------------------------------------------------
+       * 8. CONTACT PAGE FORM HANDLING
+       * ----------------------------------------------------------------- */
+      const contactForm = document.getElementById('contact-quote-form');
+      const contactErr = document.getElementById('contact-form-error');
+      const contactSuccess = document.getElementById('contact-form-success');
+      const contactSuccessText = document.getElementById('contact-success-text');
+      const contactWaForward = document.getElementById('contact-wa-forward');
+
+      contactForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const name = document.getElementById('c-name').value.trim();
+          const phone = document.getElementById('c-phone').value.trim();
+          const service = document.getElementById('c-service').value;
+          const property = document.getElementById('c-property').value;
+          const locality = document.getElementById('c-locality').value.trim();
+          const message = document.getElementById('c-message').value.trim();
+
+          if (!name || phone.replace(/\D/g, '').length < 7) {
+            contactErr.classList.remove('hidden');
+            return;
+          }
+
+          contactErr.classList.add('hidden');
+
+          const waText = [
+            'Hello Zion Electricals, new inquiry from website:',
+            `Name: ${name}`,
+            `Phone: ${phone}`,
+            `Service: ${service}`,
+            `Property: ${property}`,
+            locality ? `Locality: ${locality}` : '',
+            message ? `Details: ${message}` : '',
+          ]
+            .filter(Boolean)
+            .join('\n');
+
+          contactWaForward.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`);
+          contactSuccessText.textContent = `Thank you, ${name}. Your inquiry for ${service} (${property}) is ready. Tap below to forward it straight to our WhatsApp desk for the fastest response.`;
+
+          contactForm.classList.add('hidden');
+          contactSuccess.classList.remove('hidden');
+        } catch (err) {
+          contactErr.textContent = 'Unable to prepare form. Please call +91 89038 39731 directly.';
+          contactErr.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('contact-new-btn')?.addEventListener('click', () => {
+        contactForm.reset();
+        contactSuccess.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+
+      /* -------------------------------------------------------------------
+       * 9. INITIALIZE ALL VIEWS ON LOAD
+       * ----------------------------------------------------------------- */
+      renderServices('all');
+      renderCatalogue();
+      updateQuoteCartUI();
+      updateBOQEstimator();
+      navigateToRoute(getRouteFromHash());
+    })();
+  </script>
+</body>
+</html>
